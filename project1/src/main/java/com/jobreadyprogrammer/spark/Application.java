@@ -25,21 +25,23 @@ public class Application {
 			.option("header", true)
 			.load("src/main/resources/name_and_comments.txt");
 		
-//		df.show(3);
+		df.show(3);
 		
 		// Transformation
-		df = df.withColumn("full_name", 
+		df = df.withColumn("full_name",
 				concat(df.col("last_name"), lit(", "), df.col("first_name")))
 				.filter(df.col("comment").rlike("\\d+"))
 				.orderBy(df.col("last_name").asc());
-		
-		// Write to destination
-		String dbConnectionUrl = "jdbc:postgresql://localhost/course_data"; // <<- You need to create this database
+
+		df.show(3);
+//
+//		// Write to destination
+		String dbConnectionUrl = "jdbc:postgresql://127.0.0.1:5432/spark_learning"; // <<- You need to create this database
 		Properties prop = new Properties();
 	    prop.setProperty("driver", "org.postgresql.Driver");
-	    prop.setProperty("user", "postgres");
-	    prop.setProperty("password", "password"); // <- The password you used while installing Postgres
-	    
+	    prop.setProperty("user", "ruthvik");
+	    prop.setProperty("password", "password123"); // <- The password you used while installing Postgres
+
 	    df.write()
 	    	.mode(SaveMode.Overwrite)
 	    	.jdbc(dbConnectionUrl, "project1", prop);

@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:13 # Matches common Spark 2.3.1 compatibility
+    container_name: spark_postgres
+    environment:
+      POSTGRES_USER: ruthvik
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: spark_learning
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
